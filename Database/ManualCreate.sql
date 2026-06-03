@@ -1,0 +1,62 @@
+CREATE DATABASE RestaurantOrderSystemDb;
+GO
+
+USE RestaurantOrderSystemDb;
+GO
+
+CREATE TABLE Users (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    FullName NVARCHAR(100) NOT NULL,
+    Username NVARCHAR(50) NOT NULL UNIQUE,
+    PasswordHash NVARCHAR(128) NOT NULL,
+    Role INT NOT NULL,
+    CreatedAt DATETIME2 NOT NULL
+);
+
+CREATE TABLE Customers (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    FullName NVARCHAR(100) NOT NULL,
+    Phone NVARCHAR(20) NOT NULL,
+    Notes NVARCHAR(300) NULL
+);
+
+CREATE TABLE Tables (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Number INT NOT NULL UNIQUE,
+    Seats INT NOT NULL,
+    Status INT NOT NULL
+);
+
+CREATE TABLE Dishes (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Name NVARCHAR(100) NOT NULL,
+    Price DECIMAL(10,2) NOT NULL,
+    Category NVARCHAR(50) NOT NULL,
+    Description NVARCHAR(500) NOT NULL,
+    IsAvailable BIT NOT NULL
+);
+
+CREATE TABLE Orders (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    CustomerId INT NOT NULL,
+    TableId INT NOT NULL,
+    UserId INT NOT NULL,
+    Status INT NOT NULL,
+    CreatedAt DATETIME2 NOT NULL,
+    UpdatedAt DATETIME2 NOT NULL,
+    TotalAmount DECIMAL(10,2) NOT NULL,
+    CONSTRAINT FK_Orders_Customers FOREIGN KEY (CustomerId) REFERENCES Customers(Id),
+    CONSTRAINT FK_Orders_Tables FOREIGN KEY (TableId) REFERENCES Tables(Id),
+    CONSTRAINT FK_Orders_Users FOREIGN KEY (UserId) REFERENCES Users(Id)
+);
+
+CREATE TABLE OrderItems (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    OrderId INT NOT NULL,
+    DishId INT NOT NULL,
+    Quantity INT NOT NULL,
+    UnitPrice DECIMAL(10,2) NOT NULL,
+    LineTotal DECIMAL(10,2) NOT NULL,
+    CONSTRAINT FK_OrderItems_Orders FOREIGN KEY (OrderId) REFERENCES Orders(Id) ON DELETE CASCADE,
+    CONSTRAINT FK_OrderItems_Dishes FOREIGN KEY (DishId) REFERENCES Dishes(Id)
+);

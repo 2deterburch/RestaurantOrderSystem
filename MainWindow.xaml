@@ -1,0 +1,53 @@
+<Window x:Class="RestaurantOrderSystem.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Система управління замовленнями ресторану"
+        Width="1280"
+        Height="780"
+        MinWidth="1040"
+        MinHeight="680"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource AppBackgroundBrush}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0"
+                Margin="14"
+                Padding="18"
+                Background="{StaticResource SidebarBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="14"
+                Effect="{StaticResource SoftShadow}"
+                Visibility="{Binding IsAuthenticated, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top">
+                    <TextBlock Text="RESTO MANAGER" Style="{StaticResource BrandTextStyle}" />
+                    <TextBlock Text="{Binding CurrentUser.FullName}" Style="{StaticResource MutedTextStyle}" Margin="0,6,0,22" />
+
+                    <Button Style="{StaticResource NavButtonStyle}" Command="{Binding NavigateDashboardCommand}" Content="⌂  Головне меню" />
+                    <Button Style="{StaticResource NavButtonStyle}" Command="{Binding NavigateOrdersCommand}" Content="▦  Замовлення" />
+                    <Button Style="{StaticResource NavButtonStyle}" Command="{Binding NavigateDishesCommand}" Content="☰  Меню страв" />
+                    <Button Style="{StaticResource NavButtonStyle}" Command="{Binding NavigateTablesCommand}" Content="▣  Столики" />
+                    <Button Style="{StaticResource NavButtonStyle}" Command="{Binding NavigateCustomersCommand}" Content="◉  Клієнти" />
+                    <Button Style="{StaticResource NavButtonStyle}"
+                            Command="{Binding NavigateAdminCommand}"
+                            Content="⚙  Адмін-панель"
+                            IsEnabled="{Binding IsAdmin}" />
+                </StackPanel>
+
+                <Button DockPanel.Dock="Bottom"
+                        Style="{StaticResource DangerButtonStyle}"
+                        Command="{Binding LogoutCommand}"
+                        Content="⎋  Вийти" />
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Column="1" Padding="18,24,28,24">
+            <ContentControl Content="{Binding CurrentViewModel}" />
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,19 @@
+<UserControl x:Class="RestaurantOrderSystem.Views.LoginView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Border Width="420" Style="{StaticResource PanelStyle}" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <StackPanel>
+                <TextBlock Text="Вхід у систему" Style="{StaticResource TitleTextStyle}" />
+                <TextBlock Text="Логін" Style="{StaticResource MutedTextStyle}" />
+                <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Text="Пароль" Style="{StaticResource MutedTextStyle}" />
+                <TextBox Text="{Binding Password, UpdateSourceTrigger=PropertyChanged}" />
+                <Button Content="↪  Увійти" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding LoginCommand}" />
+                <Button Content="+  Зареєструватися" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding OpenRegisterCommand}" />
+                <TextBlock Text="{Binding Message}" Style="{StaticResource MutedTextStyle}" Margin="0,10,0,0" TextWrapping="Wrap" />
+                <TextBlock Text="Тестові акаунти: admin/admin123 або waiter/waiter123" Style="{StaticResource MutedTextStyle}" Margin="0,12,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,68 @@
+<UserControl x:Class="RestaurantOrderSystem.Views.CustomersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.25*" />
+            <ColumnDefinition Width="1*" />
+            <ColumnDefinition Width="320" />
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0" Margin="0,0,18,0">
+            <TextBlock Text="Клієнти" Style="{StaticResource TitleTextStyle}" />
+            <Border Style="{StaticResource PanelStyle}">
+                <DataGrid ItemsSource="{Binding Customers}"
+                          SelectedItem="{Binding SelectedCustomer, Mode=TwoWay}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Ім'я" Binding="{Binding DisplayName}" Width="*" />
+                        <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="*" />
+                        <DataGridTextColumn Header="Нотатки" Binding="{Binding Notes}" Width="*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Margin="0,50,18,0">
+            <Border Style="{StaticResource PanelStyle}">
+                <StackPanel>
+                    <TextBlock Text="Історія замовлень" Style="{StaticResource SectionTitleStyle}" />
+                    <DataGrid ItemsSource="{Binding OrderHistory}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="№" Binding="{Binding Id}" Width="60" />
+                            <DataGridTextColumn Header="Дата" Binding="{Binding OrderDate, StringFormat={}{0:dd.MM.yyyy HH:mm}}" Width="160" />
+                            <DataGridTextColumn Header="Столик" Binding="{Binding Table.DisplayName}" Width="120" />
+                            <DataGridTextColumn Header="Статус" Binding="{Binding StatusDisplay}" Width="140" />
+                            <DataGridTextColumn Header="Сума" Binding="{Binding TotalAmountDisplay}" Width="130" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <Border Grid.Column="2" Style="{StaticResource PanelStyle}">
+            <StackPanel>
+                <TextBlock Text="Дані клієнта" Style="{StaticResource SectionTitleStyle}" />
+                <Button Content="+  Новий клієнт" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding NewCommand}" />
+
+                <TextBlock Text="Ім'я" Style="{StaticResource MutedTextStyle}" />
+                <TextBox Text="{Binding SelectedCustomer.FullName, UpdateSourceTrigger=PropertyChanged}" />
+
+                <TextBlock Text="Телефон" Style="{StaticResource MutedTextStyle}" />
+                <TextBox Text="{Binding SelectedCustomer.Phone, UpdateSourceTrigger=PropertyChanged}" />
+
+                <TextBlock Text="Нотатки" Style="{StaticResource MutedTextStyle}" />
+                <TextBox Text="{Binding SelectedCustomer.Notes, UpdateSourceTrigger=PropertyChanged}"
+                         Height="90"
+                         TextWrapping="Wrap"
+                         AcceptsReturn="True" />
+
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="✓  Додати" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding AddCommand}" />
+                    <Button Content="✓  Зберегти" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding SaveCommand}" />
+                </StackPanel>
+
+                <Button Content="×  Видалити" Style="{StaticResource DangerButtonStyle}" Command="{Binding DeleteCommand}" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

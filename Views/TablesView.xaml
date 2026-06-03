@@ -1,0 +1,47 @@
+<UserControl x:Class="RestaurantOrderSystem.Views.TablesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="320" />
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0" Margin="0,0,18,0">
+            <TextBlock Text="Управління столиками" Style="{StaticResource TitleTextStyle}" />
+            <Border Style="{StaticResource PanelStyle}">
+                <DataGrid ItemsSource="{Binding Tables}" SelectedItem="{Binding SelectedTable}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Номер" Binding="{Binding Number}" Width="*" />
+                        <DataGridTextColumn Header="Місць" Binding="{Binding Seats}" Width="*" />
+                        <DataGridTextColumn Header="Статус" Binding="{Binding StatusDisplay}" Width="*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+        </StackPanel>
+
+        <Border Grid.Column="1" Style="{StaticResource PanelStyle}">
+            <StackPanel>
+                <TextBlock Text="Дані столика" Style="{StaticResource SectionTitleStyle}" />
+                <Button Content="+  Новий столик" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding NewCommand}" />
+
+                <TextBlock Text="Номер столика" Style="{StaticResource MutedTextStyle}" />
+                <TextBox Text="{Binding SelectedTable.Number, UpdateSourceTrigger=PropertyChanged}" />
+
+                <TextBlock Text="Кількість місць" Style="{StaticResource MutedTextStyle}" />
+                <TextBox Text="{Binding SelectedTable.Seats, UpdateSourceTrigger=PropertyChanged}" />
+
+                <TextBlock Text="Статус" Style="{StaticResource MutedTextStyle}" />
+                <ComboBox ItemsSource="{Binding TableStatuses}"
+                          SelectedItem="{Binding SelectedStatus}" />
+
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="✓  Додати" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding AddCommand}" />
+                    <Button Content="✓  Зберегти" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding SaveCommand}" />
+                </StackPanel>
+
+                <Button Content="×  Видалити" Style="{StaticResource DangerButtonStyle}" Command="{Binding DeleteCommand}" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>
